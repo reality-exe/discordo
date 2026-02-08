@@ -26,7 +26,7 @@
       in {
         devShells.default = pkgs.mkShell {inherit nativeBuildInputs buildInputs;};
 
-        packages.default = pkgs.buildGoModule rec {
+        packages.default = pkgs.buildGoModule {
           name = "discordo";
           src = ./.;
 
