@@ -30,7 +30,7 @@
           name = "discordo";
           src = ./.;
 
-          vendorHash = "";
+          vendorHash = "sha256-drkGDiDbrHG265CFCmtBYsAd2O38XJJve8RHVTH7TSs=";
 
           env.CGO_ENABLED = true;
 
@@ -39,11 +39,9 @@
           ];
 
           postInstall = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux ''
-            wrapProgram out/bin/discordo \
-              --prefix PATH : ${
-              pkgs.mkBinPath [
-                pkgs.wl-clipboard
-              ]
+            wrapProgram $out/bin/discordo \
+              --prefix PATH:${
+              pkgs.lib.getBin pkgs.wl-clipboard
             }
           '';
 
